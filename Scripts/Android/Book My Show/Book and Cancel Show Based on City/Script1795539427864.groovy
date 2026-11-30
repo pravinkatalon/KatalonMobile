@@ -37,7 +37,7 @@ Mobile.setText(findTestObject('Android/BookMyShow/android.widget.EditText - Sear
 
 Mobile.tap(findTestObject('Android/BookMyShow/android.widget.TextView - Chennai'), 60)
 
-Mobile.tap(findTestObject('Android/BookMyShow/android.widget.TextView - Dismiss'), 0, FailureHandling.OPTIONAL)
+Mobile.tap(findTestObject('Android/BookMyShow/android.widget.TextView - Dismiss'), 10, FailureHandling.OPTIONAL)
 
 Mobile.tap(findTestObject('Android/BookMyShow/android.widget.TextView - Movies'), 60)
 
@@ -228,9 +228,15 @@ println('Seat prices: ' + series.collect({
             "$it.row$it.seat=$it.price"
         }).join(', '))
 
-println("Total cost: $totalCost")
+String totalCostText
+if (totalCost.remainder(BigDecimal.ONE).compareTo(BigDecimal.ZERO) == 0) {
+    totalCostText = totalCost.toBigInteger().toString()
+} else {
+    totalCostText = totalCost.setScale(2, java.math.RoundingMode.HALF_UP).toPlainString()
+}
+println('Total cost: ' + totalCostText)
 
-Mobile.tap(findTestObject('Android/BookMyShow/android.widget.Button - Pay  Amount', [('totalCost') : totalCost]), 60)
+Mobile.tap(findTestObject('Android/BookMyShow/android.widget.Button - Pay  Amount', [('totalCost') : totalCostText]), 60)
 
 Mobile.getText(findTestObject('Android/BookMyShow/android.widget.TextView Accessibility Information Accessibility features such as Audio Description'), 
     60)
@@ -256,7 +262,9 @@ if (Snack.equals('true')) {
 	}
 }
 
+Mobile.waitForElementPresent(findTestObject('Android/BookMyShow/android.widget.EditText - email'), 30)
 
+Mobile.takeScreenshotAsCheckpoint('BMS_Contact_Details')
 
 Mobile.setText(findTestObject('Android/BookMyShow/android.widget.EditText - email'), 'p@p.com', 0)
 
