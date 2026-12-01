@@ -30,3 +30,6 @@ Apps/*
 .DS_Store
 *.log
 /Reports/
+
+# Katalon account login (local only)
+/settings/internal/com.kms.katalon.integration.analytics.properties
