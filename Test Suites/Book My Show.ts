@@ -61,5 +61,11 @@
          <value></value>
          <variableId>10ac052c-613d-4f8d-9843-6a06721df34b</variableId>
       </variableLink>
+      <variableLink>
+         <testDataLinkId></testDataLinkId>
+         <type>DEFAULT</type>
+         <value></value>
+         <variableId>b4e11857-15c8-4702-9876-4a7629915abb</variableId>
+      </variableLink>
    </testCaseLink>
 </TestSuiteEntity>

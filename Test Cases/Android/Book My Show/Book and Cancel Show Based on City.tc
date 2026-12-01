@@ -24,6 +24,12 @@
       <testDataLinkId></testDataLinkId>
       <type>DEFAULT</type>
       <value></value>
+      <variableId>b4e11857-15c8-4702-9876-4a7629915abb</variableId>
+   </variableLinks>
+   <variableLinks>
+      <testDataLinkId></testDataLinkId>
+      <type>DEFAULT</type>
+      <value></value>
       <variableId>841be45a-782f-4411-b817-c56ba87e3d98</variableId>
    </variableLinks>
    <variableLinks>
@@ -62,6 +68,13 @@
       <value></value>
       <variableId>10ac052c-613d-4f8d-9843-6a06721df34b</variableId>
    </variableLinks>
+   <variable>
+      <defaultValue>'Chennai'</defaultValue>
+      <description></description>
+      <id>b4e11857-15c8-4702-9876-4a7629915abb</id>
+      <masked>false</masked>
+      <name>City</name>
+   </variable>
    <variable>
       <defaultValue>'Sathyavan'</defaultValue>
       <description></description>

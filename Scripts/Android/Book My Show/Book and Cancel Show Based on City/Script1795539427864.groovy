@@ -33,7 +33,7 @@ Mobile.tap(findTestObject('Android/BookMyShow/android.widget.TextView - Skip'), 
 
 Mobile.tap(findTestObject('Android/BookMyShow/android.widget.EditText - Search for your city'), 60)
 
-Mobile.setText(findTestObject('Android/BookMyShow/android.widget.EditText - Search for your city'), 'Chennai', 0)
+Mobile.setText(findTestObject('Android/BookMyShow/android.widget.EditText - Search for your city'), City, 0)
 
 Mobile.tap(findTestObject('Android/BookMyShow/android.widget.TextView - Chennai'), 60)
 
@@ -55,10 +55,8 @@ date = CustomKeywords.'DateUtils.todayPlusDays'(2, 'dd')
 //date = '26'
 Mobile.tap(findTestObject('Android/BookMyShow/android.widget.TextView - Date', [('date') : date]), 60)
 
-
 CustomKeywords.'MobileAssist.scrollToText'(findTestObject('Android/BookMyShow/android.view.View Theaters List'), Theater, 
     'UP', 5, false, 0.4)
-
 
 Mobile.tap(findTestObject('Android/BookMyShow/android.widget.TextView - Theater', [('theater') : Theater]), 60)
 
@@ -200,24 +198,29 @@ println((((('Selected series: Row ' + series.get(0).get('row')) + ', Seats ') + 
 
 // 4. Tap the first seat of the series
 //def rect = series[0].element.getRect()
-
 //Mobile.tapAtPosition(((rect.x + (rect.width / 2)) as int), ((rect.y + (rect.height / 2)) as int))
-
 // 4. Tap the leftmost seat (on screen) of the series - the app fills to the right of it
 WebElement firstSeat = null
-int minX = Integer.MAX_VALUE
-for (Map s : series) {
-	WebElement el = s.get('element')
-	int x = el.getRect().x
-	if (x < minX) {
-		minX = x
-		firstSeat = el
-	}
-}
-def rect = firstSeat.getRect()
-Mobile.tapAtPosition(((rect.x + (rect.width / 2)) as int), ((rect.y + (rect.height / 2)) as int))
-println('Tapped seat: ' + firstSeat.getAttribute('content-desc'))
 
+int minX = Integer.MAX_VALUE
+
+for (Map s : series) {
+    WebElement el = s.get('element')
+
+    int x = el.getRect().x
+
+    if (x < minX) {
+        minX = x
+
+        firstSeat = el
+    }
+}
+
+def rect = firstSeat.getRect()
+
+Mobile.tapAtPosition(((rect.x + (rect.width / 2)) as int), ((rect.y + (rect.height / 2)) as int))
+
+println('Tapped seat: ' + firstSeat.getAttribute('content-desc'))
 
 // 5. Total cost of the selected seats
 BigDecimal totalCost = ((series.sum({ 
@@ -229,11 +232,13 @@ println('Seat prices: ' + series.collect({
         }).join(', '))
 
 String totalCostText
+
 if (totalCost.remainder(BigDecimal.ONE).compareTo(BigDecimal.ZERO) == 0) {
     totalCostText = totalCost.toBigInteger().toString()
 } else {
     totalCostText = totalCost.setScale(2, java.math.RoundingMode.HALF_UP).toPlainString()
 }
+
 println('Total cost: ' + totalCostText)
 
 Mobile.tap(findTestObject('Android/BookMyShow/android.widget.Button - Pay  Amount', [('totalCost') : totalCostText]), 60)
@@ -248,18 +253,18 @@ if (Terms.equals('Accept')) {
 }
 
 if (Snack.equals('true')) {
-	
-	Mobile.delay(2)
-	
-	snackAvailable = Mobile.verifyElementVisible(findTestObject('Object Repository/Android/BookMyShow/android.widget.TextView - Grab a Bite'), 3)
-	
+    Mobile.delay(2)
+
+    snackAvailable = Mobile.verifyElementVisible(findTestObject('Object Repository/Android/BookMyShow/android.widget.TextView - Grab a Bite'), 
+        3)
+
     if (snackAvailable) {
-		Mobile.tap(findTestObject('Android/BookMyShow/android.widget.TextView - Add'), 60)
+        Mobile.tap(findTestObject('Android/BookMyShow/android.widget.TextView - Add'), 60)
 
-    Mobile.tap(findTestObject('Android/BookMyShow/android.widget.Button - Snacks Plus'), 60)
+        Mobile.tap(findTestObject('Android/BookMyShow/android.widget.Button - Snacks Plus'), 60)
 
-    Mobile.tap(findTestObject('Android/BookMyShow/android.widget.TextView - Snacks Proceed'), 60)
-	}
+        Mobile.tap(findTestObject('Android/BookMyShow/android.widget.TextView - Snacks Proceed'), 60)
+    }
 }
 
 Mobile.waitForElementPresent(findTestObject('Android/BookMyShow/android.widget.EditText - email'), 30)
